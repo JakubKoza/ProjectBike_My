@@ -129,7 +129,7 @@ namespace ProjectBike.Desktop.ViewModels.Clients
             {
                 IsBusy = true;
                 var (fname, lname) = result.Value;
-                var id = _clientSvc.CreateClient(fname, lname, 20, 170, 70, "Brak");
+                var id = _clientSvc.CreateClient(fname, lname, 20, 170, 70, "Brak", "-", "Brak", "Brak", "00-000", "Polska");
                 LoadClients();
                 SelectedClient = Clients.FirstOrDefault(c => c.Id == id);
                 _notify.Info($"Dodano klienta \"{fname} {lname}\".", "Sukces");
@@ -155,7 +155,11 @@ namespace ProjectBike.Desktop.ViewModels.Clients
                 IsBusy = true;
                 var (fname, lname) = result.Value;
                 // IMPLEMENTACJA EDYCJI
-                _clientSvc.UpdateClient(SelectedClient.Id, fname, lname);
+                _clientSvc.UpdateClient(
+                    SelectedClient.Id, fname, lname,
+                    existing.Age, existing.Height, existing.Weight,
+                    existing.Street, existing.HouseNumber, existing.City,
+                    existing.State, existing.ZipCode, existing.Country);
                 LoadClients();
                 // Przywróć zaznaczenie
                 SelectedClient = Clients.FirstOrDefault(c => c.Id == existing.Id);
