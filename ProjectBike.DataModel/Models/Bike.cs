@@ -14,7 +14,6 @@ namespace ProjectBike.DataModel.Models
         public string Type { get; set; } //, downhill, enduro, gravel
         public bool IsAvailable { get; set; } // 0 - free, 1 - zajęty
 
-        //public Warehouse Warehouse { get; set; } // relacja z garażem
         //public List<BikePart> BikeParts { get; set; } = new(); // Kompozycja. Rower ma swoje części
     }
 }

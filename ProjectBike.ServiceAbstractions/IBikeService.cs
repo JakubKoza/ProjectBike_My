@@ -9,14 +9,14 @@ namespace ProjectBike.ServiceAbstractions
 {
     public interface IBikeService
     {
-        int CreateBike(string brand, string model, string type, int warehouseId);
+        int CreateBike(string brand, string model, string type);
         Bike? Get(int id);
         IReadOnlyList<Bike> GetAll();
         IReadOnlyList<Bike> GetAvailableBikes();
 
         IReadOnlyList<Bike> Search(string query);
 
-        bool UpdateBike(int id, string brand, string model, string type, int warehouseId);
+        bool UpdateBike(int id, string brand, string model, string type);
         bool UpdateBikeStatus(int id, bool isAvailable);
 
         bool DeleteBike(int bikeId);

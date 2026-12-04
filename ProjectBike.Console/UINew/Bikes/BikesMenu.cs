@@ -42,9 +42,8 @@ public class BikesMenu : MenuBase
         var brand = ConsoleHelpers.ReadString("Marka: ");
         var model = ConsoleHelpers.ReadString("Model: ");
         var type = ConsoleHelpers.ReadString("Typ: ");
-        var warehouseId = ConsoleHelpers.ReadInt("ID Magazynu: ");
 
-        _bikeSvc.CreateBike(brand, model, type, warehouseId);
+        _bikeSvc.CreateBike(brand, model, type);
         System.Console.WriteLine("Dodano rower.");
         ConsoleHelpers.Pause();
     }

@@ -82,9 +82,8 @@ public class BikeDetailsMenu : MenuBase
         var brand = ConsoleHelpers.ReadString($"Nowa marka ({bike.Brand}): ");
         var model = ConsoleHelpers.ReadString($"Nowy model ({bike.Model}): ");
         var type = ConsoleHelpers.ReadString($"Nowy typ ({bike.Type}): ");
-        var warehouse = ConsoleHelpers.ReadInt($"Nowe ID Magazynu ({bike.WarehouseId}): ");
 
-        if (_bikeSvc.UpdateBike(_bikeId, brand, model, type, warehouse))
+        if (_bikeSvc.UpdateBike(_bikeId, brand, model, type))
             System.Console.WriteLine("Zaktualizowano dane.");
 
         ConsoleHelpers.Pause();

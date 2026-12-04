@@ -19,14 +19,13 @@ namespace ProjectBike.Services
             _bikes = bikes;
             _uow = uow;
         }
-        public int CreateBike(string brand, string model, string type, int warehouseId)
+        public int CreateBike(string brand, string model, string type)
         {
             var bike = new Bike
             {
                 Brand = brand,
                 Model = model,
                 Type = type,
-                WarehouseId = warehouseId,
                 IsAvailable = true
             };
 
@@ -53,7 +52,7 @@ namespace ProjectBike.Services
                 .ToList();
         }
 
-        public bool UpdateBike(int id, string brand, string model, string type, int warehouseId)
+        public bool UpdateBike(int id, string brand, string model, string type)
         {
             var bike = _uow.Bikes.Get(id);
             if (bike == null) return false; 
@@ -61,7 +60,6 @@ namespace ProjectBike.Services
             bike.Brand = brand;
             bike.Model = model;
             bike.Type = type;
-            bike.WarehouseId = warehouseId;
             _uow.SaveChanges();
 
             return true; 
