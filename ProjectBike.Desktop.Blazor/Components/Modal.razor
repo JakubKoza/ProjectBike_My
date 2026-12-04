@@ -1,0 +1,30 @@
+@if (Open)
+{
+    <div class="modal-backdrop" @onclick="Close">
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" @onclick:stopPropagation>
+            <header class="modal__header">
+                <div>
+                    <h2 id="modal-title">@Title</h2>
+                    @if (!string.IsNullOrWhiteSpace(Subtitle))
+                    {
+                        <p>@Subtitle</p>
+                    }
+                </div>
+                <button type="button" class="icon-button" aria-label="Zamknij" @onclick="Close">
+                    <Icon Name="close" />
+                </button>
+            </header>
+            <div class="modal__content">@ChildContent</div>
+        </section>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private Task Close() => OnClose.InvokeAsync();
+}

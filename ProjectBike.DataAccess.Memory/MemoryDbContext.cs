@@ -15,8 +15,6 @@ public class MemoryDbContext
     public List<Client> Clients { get; set; } = new List<Client>();
     public List<Employee> Employees { get; set; } = new List<Employee>();
     public List<Rental> Rentals { get; set; } = new List<Rental>();
-    public List<RentalPart> RentalParts { get; set; } = new List<RentalPart>();
-    public List<Warehouse> Warehouses { get; set; } = new List<Warehouse>();
 
     public int SaveChanges() => 1;
 }

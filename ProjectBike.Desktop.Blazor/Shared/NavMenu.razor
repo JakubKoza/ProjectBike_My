@@ -1,0 +1,29 @@
+<aside class="sidebar">
+    <div class="brand">
+        <span class="brand__mark"><Icon Name="bike" Size="22" /></span>
+        <div>
+            <strong>RentBike</strong>
+            <small>Rental workspace</small>
+        </div>
+    </div>
+
+    <nav class="side-nav" aria-label="Nawigacja główna">
+        <p class="nav-caption">Workspace</p>
+        <NavLink href="/" Match="NavLinkMatch.All"><Icon Name="home" Size="19" />Pulpit</NavLink>
+        <NavLink href="/clients"><Icon Name="users" Size="19" />Klienci</NavLink>
+        <NavLink href="/bikes"><Icon Name="bike" Size="19" />Baza rowerów</NavLink>
+        <NavLink href="/rentals"><Icon Name="clipboard" Size="19" />Wypożyczenia</NavLink>
+
+        <p class="nav-caption nav-caption--spaced">Zarządzanie</p>
+        <a href="#" @onclick:preventDefault><Icon Name="users" Size="19" />Pracownicy</a>
+    </nav>
+
+    <div class="sidebar__bottom">
+        <div class="support-card">
+            <strong>Potrzebujesz pomocy?</strong>
+            <p>Sprawdź instrukcję lub skontaktuj się z administratorem.</p>
+            <button type="button" class="text-button">Centrum pomocy</button>
+        </div>
+        <button type="button" class="logout-button"><Icon Name="logout" Size="16" />Wyloguj się</button>
+    </div>
+</aside>

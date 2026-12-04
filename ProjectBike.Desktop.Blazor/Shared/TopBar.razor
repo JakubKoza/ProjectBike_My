@@ -1,0 +1,50 @@
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<header class="topbar">
+    <div>
+        <h1>@Title</h1>
+        <p>@Subtitle</p>
+    </div>
+    <div class="profile">
+        <button type="button" class="icon-button notification" aria-label="Powiadomienia">
+            <Icon Name="bell" Size="19" />
+            <i></i>
+        </button>
+        <span class="profile__avatar">JK</span>
+        <span class="profile__copy">
+            <strong>Jan Kowalski</strong>
+            <small>Administrator</small>
+        </span>
+    </div>
+</header>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += HandleLocationChanged;
+    }
+
+    private string CurrentPath => Navigation.ToBaseRelativePath(Navigation.Uri).Trim('/').ToLowerInvariant();
+
+    private string Title => CurrentPath switch
+    {
+        "clients" => "Klienci",
+        "bikes" => "Baza rowerów",
+        "rentals" => "Wypożyczenia",
+        _ => "Dzień dobry, Jan"
+    };
+
+    private string Subtitle => CurrentPath switch
+    {
+        "clients" => "Zarządzaj bazą klientów wypożyczalni",
+        "bikes" => "Zarządzaj flotą i dostępnością rowerów",
+        "rentals" => "Obsługuj bieżące i nowe rezerwacje",
+        _ => "Oto podsumowanie działalności wypożyczalni"
+    };
+
+    private void HandleLocationChanged(object? sender, LocationChangedEventArgs args) =>
+        InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Navigation.LocationChanged -= HandleLocationChanged;
+}

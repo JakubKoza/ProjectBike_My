@@ -20,7 +20,7 @@ namespace ProjectBike.Test
             var brand = "Kross";
             var model = "Level " + Guid.NewGuid(); // Unikalna nazwa dla testu
 
-            var id = _bikeSvc.CreateBike(brand, model, "MTB", 1);
+            var id = _bikeSvc.CreateBike(brand, model, "MTB");
             var bike = _bikeSvc.Get(id);
 
             Assert.NotEqual(0, id);
@@ -42,7 +42,7 @@ namespace ProjectBike.Test
         [Fact]
         public void UpdateBikeStatus_ShouldChangeAvailability()
         {
-            var id = _bikeSvc.CreateBike("Test", "StatusChange", "City", 1);
+            var id = _bikeSvc.CreateBike("Test", "StatusChange", "City");
 
             // Zmieniamy na niedostępny
             var result = _bikeSvc.UpdateBikeStatus(id, false);
@@ -55,7 +55,7 @@ namespace ProjectBike.Test
         [Fact]
         public void DeleteBike_ShouldRemoveBike()
         {
-            var id = _bikeSvc.CreateBike("Test", "ToDelete", "BMX", 1);
+            var id = _bikeSvc.CreateBike("Test", "ToDelete", "BMX");
 
             var result = _bikeSvc.DeleteBike(id);
             var bikeAfter = _bikeSvc.Get(id);

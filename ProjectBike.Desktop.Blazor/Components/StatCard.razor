@@ -1,0 +1,18 @@
+<article class="metric-card">
+    <div class="metric-card__top">
+        <div>
+            <p class="metric-card__label">@Label</p>
+            <strong class="metric-card__value">@Value</strong>
+        </div>
+        <span class="icon-tile @Tone"><Icon Name="@IconName" Size="18" /></span>
+    </div>
+    <p class="metric-card__caption"><strong>@Change</strong> w tym miesiącu</p>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Value { get; set; } = string.Empty;
+    [Parameter] public string Change { get; set; } = "+0%";
+    [Parameter] public string IconName { get; set; } = "home";
+    [Parameter] public string Tone { get; set; } = "tone-blue";
+}

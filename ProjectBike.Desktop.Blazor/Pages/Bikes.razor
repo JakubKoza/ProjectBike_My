@@ -1,0 +1,43 @@
+@page "/bikes"
+
+<PageTitle>Baza rowerów — RentBike</PageTitle>
+
+<section class="stats-grid stats-grid--three">
+    <StatCard Label="Wszystkie rowery" Value="84" Change="+6%" IconName="bike" Tone="tone-blue" />
+    <StatCard Label="Dostępne teraz" Value="48" Change="+4%" IconName="arrow" Tone="tone-green" />
+    <StatCard Label="W serwisie" Value="7" Change="-2%" IconName="clipboard" Tone="tone-orange" />
+</section>
+
+<section class="panel">
+    <header class="panel__header panel__header--actions">
+        <div><h2>Flota rowerów</h2><p>Monitoruj status i lokalizację sprzętu</p></div>
+        <div class="toolbar">
+            <label class="search-box"><Icon Name="search" Size="16" /><input @bind="Search" @bind:event="oninput" placeholder="Szukaj roweru..." /></label>
+            <button class="button button-primary"><Icon Name="plus" Size="15" />Dodaj rower</button>
+        </div>
+    </header>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Numer</th><th>Rower</th><th>Typ</th><th>Magazyn</th><th>Status</th></tr></thead>
+            <tbody>
+                @foreach (var bike in FilteredBikes)
+                {
+                    <tr>
+                        <td class="code">@bike.Number</td>
+                        <td><div class="bike-cell"><span class="icon-tile tone-neutral"><Icon Name="bike" Size="18" /></span><div><strong>@bike.Brand</strong><small>@bike.Model</small></div></div></td>
+                        <td>@bike.Type</td>
+                        <td>@bike.Warehouse</td>
+                        <td><StatusBadge Positive="@bike.IsAvailable" Text="@(bike.IsAvailable ? "Dostępny" : "Wypożyczony")" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@code {
+    private string Search { get; set; } = string.Empty;
+    private IEnumerable<BikeItem> FilteredBikes => DemoData.Bikes.Where(bike =>
+        string.IsNullOrWhiteSpace(Search) ||
+        $"{bike.Brand} {bike.Model} {bike.Type} {bike.Number}".Contains(Search, StringComparison.OrdinalIgnoreCase));
+}

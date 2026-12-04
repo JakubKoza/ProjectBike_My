@@ -26,9 +26,9 @@ public class DataSeeder : IDataSeeder
     public SeedResult Seed()
     {
         //rowery
-        var bike1Id = _bikeService.CreateBike("Trek", "Slash 27.5", "Enduro", 2);
-        var bike2Id = _bikeService.CreateBike("YT", "Tues 29", "Downhill", 2);
-        var bike3Id = _bikeService.CreateBike("Canyon", "Spectral 29", "SlopeStyle", 2);
+        var bike1Id = _bikeService.CreateBike("Trek", "Slash 27.5", "Enduro");
+        var bike2Id = _bikeService.CreateBike("YT", "Tues 29", "Downhill");
+        var bike3Id = _bikeService.CreateBike("Canyon", "Spectral 29", "SlopeStyle");
 
         //pracownicy
 

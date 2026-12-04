@@ -1,0 +1,172 @@
+@page "/clients"
+
+<PageTitle>Klienci — RentBike</PageTitle>
+
+<section class="stats-grid">
+    <StatCard Label="Wszyscy klienci" Value="248" Change="+12%" IconName="users" Tone="tone-blue" />
+    <StatCard Label="Aktywne wypożyczenia" Value="36" Change="+8%" IconName="clipboard" Tone="tone-green" />
+    <StatCard Label="Nowi klienci" Value="18" Change="+5%" IconName="plus" Tone="tone-orange" />
+    <StatCard Label="Powracający" Value="72%" Change="+3%" IconName="arrow" Tone="tone-violet" />
+</section>
+
+<section class="panel">
+    <header class="panel__header panel__header--actions">
+        <div>
+            <h2>Baza klientów</h2>
+            <p>Łącznie 248 zarejestrowanych osób</p>
+        </div>
+        <div class="toolbar">
+            <label class="search-box">
+                <Icon Name="search" Size="16" />
+                <input @bind="Search" @bind:event="oninput" placeholder="Szukaj klienta..." />
+            </label>
+            <button type="button" class="button button-primary" @onclick="OpenCreate">
+                <Icon Name="plus" Size="15" /> Dodaj klienta
+            </button>
+        </div>
+    </header>
+
+    <div class="split-view">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Klient</th>
+                        <th>Kontakt</th>
+                        <th>Miasto</th>
+                        <th class="align-center">Wypożyczenia</th>
+                        <th>Dołączył</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var client in FilteredClients)
+                    {
+                        <tr class="@(Selected?.Id == client.Id ? "selected" : null)" @onclick="() => Selected = client">
+                            <td>
+                                <div class="person-cell">
+                                    <span class="avatar">@client.Initials</span>
+                                    <strong>@client.FullName</strong>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="cell-main">@client.Email</span>
+                                <small>@client.Phone</small>
+                            </td>
+                            <td>@client.City</td>
+                            <td class="align-center"><span class="count-badge">@client.ActiveRentals</span></td>
+                            <td>@client.Joined.ToString("dd.MM.yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <footer class="table-footer">
+                <span>Wyświetlono @FilteredClients.Count() z @DemoData.Clients.Count</span>
+                <div class="pagination"><button>‹</button><button class="active">1</button><button>2</button><button>3</button><button>›</button></div>
+            </footer>
+        </div>
+
+        @if (Selected is not null)
+        {
+            <aside class="details-panel">
+                <span class="avatar avatar--large">@Selected.Initials</span>
+                <h3>@Selected.FullName</h3>
+                <p>Klient od @Selected.Joined.ToString("dd.MM.yyyy")</p>
+                <hr />
+                <h4>Dane kontaktowe</h4>
+                <dl>
+                    <div><dt>E-mail</dt><dd>@Selected.Email</dd></div>
+                    <div><dt>Telefon</dt><dd>@Selected.Phone</dd></div>
+                    <div><dt>Adres</dt><dd>ul. Długa 24/6<br />@Selected.City, Polska</dd></div>
+                </dl>
+                <hr />
+                <div class="details-heading">
+                    <h4>Aktywne wypożyczenia</h4>
+                    <span class="count-badge">@Selected.ActiveRentals</span>
+                </div>
+                @if (Selected.ActiveRentals > 0)
+                {
+                    <div class="rental-mini-card">
+                        <span class="icon-tile tone-blue"><Icon Name="bike" Size="18" /></span>
+                        <div><strong>Trek Marlin 7</strong><small>Rower górski · RB-1042</small></div>
+                        <p><span>Zwrot do</span><strong>22 czerwca 2024</strong></p>
+                    </div>
+                }
+                else
+                {
+                    <p class="muted-copy">Brak aktywnych wypożyczeń.</p>
+                }
+                <button class="button button-secondary button-block">Zobacz pełną historię</button>
+            </aside>
+        }
+    </div>
+</section>
+
+<Modal Open="@ShowCreate" Title="Dodaj nowego klienta" Subtitle="Uzupełnij dane osobowe i adresowe" OnClose="CloseCreate">
+    <EditForm Model="@Draft" OnValidSubmit="SaveDemoClient">
+        <div class="form-grid">
+            <label>Imię<input @bind="Draft.FirstName" placeholder="np. Anna" /></label>
+            <label>Nazwisko<input @bind="Draft.LastName" placeholder="np. Kowalska" /></label>
+            <label>Wiek<input type="number" @bind="Draft.Age" /></label>
+            <label>Telefon<input @bind="Draft.Phone" placeholder="+48 000 000 000" /></label>
+            <label>Ulica<input @bind="Draft.Street" placeholder="Długa" /></label>
+            <label>Numer domu / lokalu<input @bind="Draft.HouseNumber" placeholder="24/6" /></label>
+            <label>Miasto<input @bind="Draft.City" placeholder="Warszawa" /></label>
+            <label>Kod pocztowy<input @bind="Draft.ZipCode" placeholder="00-001" /></label>
+            <label>Województwo<input @bind="Draft.State" placeholder="Mazowieckie" /></label>
+            <label>Kraj<input @bind="Draft.Country" /></label>
+        </div>
+        <footer class="form-actions">
+            <button type="button" class="button button-secondary" @onclick="CloseCreate">Anuluj</button>
+            <button type="submit" class="button button-primary">Dodaj klienta</button>
+        </footer>
+    </EditForm>
+</Modal>
+
+@code {
+    private string search = string.Empty;
+    private bool ShowCreate;
+    private ClientItem? Selected = DemoData.Clients.FirstOrDefault();
+    private ClientDraft Draft = new();
+
+    private string Search
+    {
+        get => search;
+        set => search = value;
+    }
+
+    private IEnumerable<ClientItem> FilteredClients => DemoData.Clients.Where(client =>
+        string.IsNullOrWhiteSpace(Search) ||
+        $"{client.FullName} {client.Email} {client.City}".Contains(Search, StringComparison.OrdinalIgnoreCase));
+
+    private void OpenCreate()
+    {
+        Draft = new();
+        ShowCreate = true;
+    }
+
+    private void CloseCreate() => ShowCreate = false;
+
+    private void SaveDemoClient()
+    {
+        var id = DemoData.Clients.Max(item => item.Id) + 1;
+        var initials = $"{Draft.FirstName.FirstOrDefault()}{Draft.LastName.FirstOrDefault()}".ToUpperInvariant();
+        var client = new ClientItem(id, initials, Draft.FirstName, Draft.LastName, "brak@adresu.pl", Draft.Phone, Draft.City, 0, DateOnly.FromDateTime(DateTime.Today));
+        DemoData.Clients.Insert(0, client);
+        Selected = client;
+        ShowCreate = false;
+    }
+
+    private sealed class ClientDraft
+    {
+        public string FirstName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
+        public int Age { get; set; } = 18;
+        public string Phone { get; set; } = string.Empty;
+        public string Street { get; set; } = string.Empty;
+        public string HouseNumber { get; set; } = string.Empty;
+        public string City { get; set; } = string.Empty;
+        public string ZipCode { get; set; } = string.Empty;
+        public string State { get; set; } = string.Empty;
+        public string Country { get; set; } = "Polska";
+    }
+}

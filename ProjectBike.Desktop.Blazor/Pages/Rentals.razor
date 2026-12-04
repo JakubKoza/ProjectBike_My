@@ -1,0 +1,90 @@
+@page "/rentals"
+
+<PageTitle>Wypożyczenia — RentBike</PageTitle>
+
+<div class="rentals-grid">
+    <section class="panel rental-form">
+        <header class="form-title">
+            <span class="icon-tile tone-blue"><Icon Name="plus" /></span>
+            <div><h2>Nowe wypożyczenie</h2><p>Wybierz klienta i dostępny rower</p></div>
+        </header>
+        <div class="form-stack">
+            <label>Klient
+                <select @bind="ClientId">
+                    <option value="0">Wybierz klienta</option>
+                    @foreach (var client in DemoData.Clients)
+                    {
+                        <option value="@client.Id">@client.FullName</option>
+                    }
+                </select>
+            </label>
+            <label>Dostępny rower
+                <select @bind="BikeId">
+                    <option value="0">Wybierz rower</option>
+                    @foreach (var bike in DemoData.Bikes.Where(item => item.IsAvailable))
+                    {
+                        <option value="@bike.Id">@bike.Brand @bike.Model</option>
+                    }
+                </select>
+            </label>
+            <div class="form-grid">
+                <label>Liczba dni<input type="number" min="1" @bind="Days" /></label>
+                <label>Data startu<input type="date" @bind="StartDate" /></label>
+            </div>
+            <div class="summary-row"><span>Planowana data zwrotu</span><strong>@StartDate.AddDays(Days).ToString("dd.MM.yyyy")</strong></div>
+            @if (!string.IsNullOrEmpty(Message))
+            {
+                <p class="form-message">@Message</p>
+            }
+            <button class="button button-primary button-block button-large" @onclick="CreateDemoRental">Utwórz wypożyczenie <Icon Name="arrow" Size="15" /></button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <header class="panel__header panel__header--actions">
+            <div><h2>Aktywne wypożyczenia</h2><p>@DemoData.Rentals.Count rowery są obecnie poza magazynem</p></div>
+            <span class="pill">@DemoData.Rentals.Count aktywne</span>
+        </header>
+        <div class="rental-list">
+            @foreach (var rental in DemoData.Rentals)
+            {
+                <article class="rental-row">
+                    <div class="person-cell"><span class="avatar">@Initials(rental.ClientName)</span><div><strong>@rental.ClientName</strong><small>@rental.Number</small></div></div>
+                    <div><strong>@rental.BikeName</strong><small>@rental.StartDate.ToString("dd.MM.yyyy") — @rental.EndDate.ToString("dd.MM.yyyy") · @rental.Days dni</small></div>
+                    <button class="button button-secondary" @onclick="() => ReturnDemoRental(rental)">Zwróć rower</button>
+                </article>
+            }
+        </div>
+    </section>
+</div>
+
+@code {
+    private int ClientId;
+    private int BikeId;
+    private int Days = 1;
+    private DateOnly StartDate = DateOnly.FromDateTime(DateTime.Today);
+    private string? Message;
+
+    private void CreateDemoRental()
+    {
+        if (ClientId == 0 || BikeId == 0)
+        {
+            Message = "Wybierz klienta oraz rower.";
+            return;
+        }
+
+        var client = DemoData.Clients.First(item => item.Id == ClientId);
+        var bike = DemoData.Bikes.First(item => item.Id == BikeId);
+        var id = DemoData.Rentals.Max(item => item.Id) + 1;
+        DemoData.Rentals.Insert(0, new(id, $"WYP-{850 + id}", client.FullName, $"{bike.Brand} {bike.Model}", StartDate, StartDate.AddDays(Days)));
+        Message = "Wypożyczenie zostało dodane do danych demonstracyjnych.";
+    }
+
+    private void ReturnDemoRental(RentalItem rental)
+    {
+        DemoData.Rentals.Remove(rental);
+        Message = $"Zwrócono rower: {rental.BikeName}.";
+    }
+
+    private static string Initials(string name) => string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[0]));
+}

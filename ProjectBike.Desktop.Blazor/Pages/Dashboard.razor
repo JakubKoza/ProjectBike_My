@@ -1,0 +1,45 @@
+@page "/"
+
+<PageTitle>Pulpit — RentBike</PageTitle>
+
+<section class="stats-grid">
+    <StatCard Label="Aktywne wypożyczenia" Value="36" Change="+8%" IconName="clipboard" Tone="tone-green" />
+    <StatCard Label="Dostępne rowery" Value="48" Change="+4%" IconName="bike" Tone="tone-blue" />
+    <StatCard Label="Wszyscy klienci" Value="248" Change="+12%" IconName="users" Tone="tone-orange" />
+    <StatCard Label="Przychód w miesiącu" Value="28,4k" Change="+9%" IconName="arrow" Tone="tone-violet" />
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel quick-access">
+        <div class="panel__header">
+            <div>
+                <h2>Szybki dostęp</h2>
+                <p>Najczęściej używane działania</p>
+            </div>
+        </div>
+        <div class="quick-grid">
+            <a href="/clients" class="quick-card">
+                <span class="icon-tile tone-blue"><Icon Name="users" Size="18" /></span>
+                <strong>Dodaj klienta</strong>
+                <small>Utwórz nowy profil</small>
+            </a>
+            <a href="/rentals" class="quick-card">
+                <span class="icon-tile tone-green"><Icon Name="clipboard" Size="18" /></span>
+                <strong>Nowe wypożyczenie</strong>
+                <small>Przypisz dostępny rower</small>
+            </a>
+            <a href="/bikes" class="quick-card">
+                <span class="icon-tile tone-orange"><Icon Name="bike" Size="18" /></span>
+                <strong>Baza rowerów</strong>
+                <small>Sprawdź dostępność</small>
+            </a>
+        </div>
+    </article>
+
+    <article class="returns-card">
+        <span>Dzisiaj</span>
+        <strong>12</strong>
+        <p>planowanych zwrotów</p>
+        <a href="/rentals">Zobacz harmonogram <Icon Name="arrow" Size="14" /></a>
+    </article>
+</section>

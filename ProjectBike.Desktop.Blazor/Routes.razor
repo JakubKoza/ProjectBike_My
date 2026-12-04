@@ -1,0 +1,10 @@
+<Router AppAssembly="@typeof(Routes).Assembly">
+     <!-- Wczytuje Podstrony na mainlayout-->
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+    </Found>
+
+    <NotFound>
+        <LayoutView><p>Nie znaleziono takiej strony.</p></LayoutView>
+    </NotFound>
+</Router>

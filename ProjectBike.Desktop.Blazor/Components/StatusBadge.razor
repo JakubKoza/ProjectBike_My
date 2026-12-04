@@ -1,0 +1,9 @@
+<span class="status-badge @(Positive ? "status-positive" : "status-warning")">
+    <i></i>
+    @Text
+</span>
+
+@code {
+    [Parameter] public bool Positive { get; set; }
+    [Parameter, EditorRequired] public string Text { get; set; } = string.Empty;
+}

@@ -21,7 +21,7 @@ namespace ProjectBike.Test
         public void CreateRental_ShouldRentBike_And_MakeItUnavailable()
         {
             // 1. Przygotowanie danych
-            var bikeId = _bikeSvc.CreateBike("Rental", "TestBike", "City", 1);
+            var bikeId = _bikeSvc.CreateBike("Rental", "TestBike", "City");
             var clientId = _clientSvc.CreateClient("Rent", "User", 20, 180, 75, "Testowa", "1", "Warszawa", "Mazowieckie", "00-001", "Polska");
 
             // 2. Akcja: Wypożyczamy
@@ -42,7 +42,7 @@ namespace ProjectBike.Test
         public void CreateRental_ShouldThrow_WhenBikeIsAlreadyRented()
         {
             // 1. Przygotowanie - Rower i pierwsze wypożyczenie
-            var bikeId = _bikeSvc.CreateBike("Busy", "Bike", "MTB", 1);
+            var bikeId = _bikeSvc.CreateBike("Busy", "Bike", "MTB");
             var clientId = _clientSvc.CreateClient("User", "One", 30, 180, 80, "Testowa", "2", "Warszawa", "Mazowieckie", "00-001", "Polska");
 
             _rentalSvc.CreateRental(clientId, bikeId, DateTime.Now, 5);
@@ -57,7 +57,7 @@ namespace ProjectBike.Test
         public void ReturnBike_ShouldMakeBikeAvailableAgain()
         {
             // 1. Wypożyczamy rower
-            var bikeId = _bikeSvc.CreateBike("Return", "Me", "Road", 1);
+            var bikeId = _bikeSvc.CreateBike("Return", "Me", "Road");
             var clientId = _clientSvc.CreateClient("User", "Returner", 25, 175, 70, "Testowa", "3", "Warszawa", "Mazowieckie", "00-001", "Polska");
             var rentalId = _rentalSvc.CreateRental(clientId, bikeId, DateTime.Now, 2);
 
