@@ -14,18 +14,30 @@ public abstract class MenuBase
         while (true)
         {
             System.Console.Clear();
+            System.Console.ForegroundColor = ConsoleColor.Cyan;
             System.Console.WriteLine($"=== {Title} ===\n");
+            System.Console.ResetColor();
 
             foreach (var kv in Options)
-                System.Console.WriteLine($"{kv.Key}) {kv.Value.Description}");
+            {
+                System.Console.ForegroundColor = ConsoleColor.Yellow;
+                System.Console.Write($"[{kv.Key}] ");
+                System.Console.ResetColor();
+                System.Console.WriteLine(kv.Value.Description);
+            }
 
             System.Console.Write("\nWybierz opcję: ");
-            var key = System.Console.ReadKey();
+            var key = System.Console.ReadKey(intercept: true);
             System.Console.WriteLine();
+
+            if (key.Key == ConsoleKey.Escape)
+                return;
 
             if (!Options.ContainsKey(key.KeyChar))
             {
+                System.Console.ForegroundColor = ConsoleColor.Red;
                 System.Console.WriteLine("Nieznana opcja.");
+                System.Console.ResetColor();
                 ConsoleHelpers.Pause();
                 continue;
             }
@@ -45,7 +57,9 @@ public abstract class MenuBase
             }
             catch (Exception ex)
             {
+                System.Console.ForegroundColor = ConsoleColor.Red;
                 System.Console.WriteLine($"Błąd: {ex.Message}");
+                System.Console.ResetColor();
                 ConsoleHelpers.Pause();
             }
         }

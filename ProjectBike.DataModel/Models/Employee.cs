@@ -6,15 +6,9 @@ using System.Threading.Tasks;
 
 namespace ProjectBike.DataModel.Models
 {
-    public class Employee : Person // Klasa dziedziczy po Person
+    public class Employee : Person 
     {
-
-        private string _position = string.Empty;
+        public string Position { get; set; } // Admin panel
  
-        public string Position
-        {
-            get { return _position; }
-            set { _position = value; }
-        }
     }
 }

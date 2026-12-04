@@ -8,26 +8,9 @@ namespace ProjectBike.DataModel.Models
 {
     public class BikePart // Części do roweru
     {
-        private int _id;
-        private int _bikeId;
-        private int _partId;
+        public int ID { get; set; } // numer części
+        public int BikeId { get; set; } // id_roweru
+        public int PartId { get; set; }  // id_części
 
-        public int Id
-        {
-            get { return _id; }
-            set { _id = value; }
-        }
-        public int BikeId
-        {
-            get { return _bikeId; }
-            set { _bikeId = value; }
-        }
-        public int PartId
-        {
-            get { return _partId; }
-            set { _partId = value; }
-        }
-        //public Bike Bike { get; set; } relacje 
-        //public Part Part { get; set; }
     }
 }

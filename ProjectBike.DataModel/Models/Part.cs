@@ -8,31 +8,9 @@ namespace ProjectBike.DataModel.Models
 {
     public class Part // Części rowerowe (wszystkie)
     {
-        private int _id;
-        private string _name = string.Empty;
-        private string _type = string.Empty;
-        private int _warehouseId;
-
-        public int Id
-        {
-            get { return _id; }
-            set { _id = value; }
-        }
-        public string Name
-        {
-            get { return _name; }
-            set { _name = value; }
-        }
-        public string Type
-        {
-            get { return _type; }
-            set { _type = value; }
-        }
-        public int WarehouseId
-        {
-            get { return _warehouseId; }
-            set { _warehouseId = value; }
-        }
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Type { get; set; }
 
         //public Warehouse Warehouse { get; set; } Relacja z garażem
 

@@ -6,9 +6,8 @@ using System.Threading.Tasks;
 
 namespace ProjectBike.DataModel.Models
 {
-    public class Client : Person // Klasa dziedziczy po Person
+    public class Client : Person 
     {
-        // tutaj zastosowałem właściwości automatyczne
         public string Street { get; set; } // Tysiąclecie
         public string HouseNumber { get; set; } // 32A
         public string City { get; set; } // Częstochowa
