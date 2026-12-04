@@ -22,7 +22,7 @@
     <ProjectReference Include="..\ProjectBike.DataAccess.Memory\ProjectBike.DataAccess.Memory.csproj" />
     <ProjectReference Include="..\ProjectBike.DataModel\ProjectBike.DataModel.csproj" />
     <ProjectReference Include="..\ProjectBike.ServiceAbstractions\ProjectBike.ServiceAbstractions.csproj" />
-    <ProjectReference Include="..\ProjectBike.Services.Memory\ProjectBike.Services.csproj" />
+    <ProjectReference Include="..\ProjectBike.Services.Memory\ProjectBike.Services.Memory.csproj" />
   </ItemGroup>
 
   <ItemGroup>

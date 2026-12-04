@@ -19,7 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ProjectBike.Abstractions\ProjectBike.Abstractions.csproj" />
     <ProjectReference Include="..\ProjectBike.DataModel\ProjectBike.DataModel.csproj" />
-    <ProjectReference Include="..\ProjectBike.Services.Memory\ProjectBike.Services.csproj" />
+    <ProjectReference Include="..\ProjectBike.Services.Memory\ProjectBike.Services.Memory.csproj" />
   </ItemGroup>
 
 </Project>
