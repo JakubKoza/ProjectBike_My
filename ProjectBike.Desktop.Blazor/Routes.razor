@@ -1,10 +1,16 @@
 <Router AppAssembly="@typeof(Routes).Assembly">
-     <!-- Wczytuje Podstrony na mainlayout-->
     <Found Context="routeData">
         <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
     </Found>
-
     <NotFound>
-        <LayoutView><p>Nie znaleziono takiej strony.</p></LayoutView>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <div class="empty-state">
+                <i class="bi bi-search empty-state__icon"></i>
+                <h2>Nie znaleziono strony</h2>
+                <p>Wybrany adres nie istnieje.</p>
+                <a class="button button-primary" href="/">Wróć do pulpitu</a>
+            </div>
+        </LayoutView>
     </NotFound>
 </Router>

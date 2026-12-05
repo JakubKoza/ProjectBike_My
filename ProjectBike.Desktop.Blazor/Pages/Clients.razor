@@ -3,10 +3,10 @@
 <PageTitle>Klienci — RentBike</PageTitle>
 
 <section class="stats-grid">
-    <StatCard Label="Wszyscy klienci" Value="248" Change="+12%" IconName="users" Tone="tone-blue" />
-    <StatCard Label="Aktywne wypożyczenia" Value="36" Change="+8%" IconName="clipboard" Tone="tone-green" />
-    <StatCard Label="Nowi klienci" Value="18" Change="+5%" IconName="plus" Tone="tone-orange" />
-    <StatCard Label="Powracający" Value="72%" Change="+3%" IconName="arrow" Tone="tone-violet" />
+    <StatCard Label="Wszyscy klienci" Value="248" IconName="people" Tone="tone-blue" />
+    <StatCard Label="Aktywne wypożyczenia" Value="36" IconName="clipboard-check" Tone="tone-green" />
+    <StatCard Label="Nowi klienci" Value="18" IconName="person-plus" Tone="tone-orange" />
+    <StatCard Label="Powracający" Value="72%" IconName="arrow-repeat" Tone="tone-violet" />
 </section>
 
 <section class="panel">
@@ -17,11 +17,11 @@
         </div>
         <div class="toolbar">
             <label class="search-box">
-                <Icon Name="search" Size="16" />
+                <i class="bi bi-search"></i>
                 <input @bind="Search" @bind:event="oninput" placeholder="Szukaj klienta..." />
             </label>
             <button type="button" class="button button-primary" @onclick="OpenCreate">
-                <Icon Name="plus" Size="15" /> Dodaj klienta
+                <i class="bi bi-plus-lg"></i> Dodaj klienta
             </button>
         </div>
     </header>
@@ -39,7 +39,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var client in FilteredClients)
+                    @foreach (var client in GetFilteredClients())
                     {
                         <tr class="@(Selected?.Id == client.Id ? "selected" : null)" @onclick="() => Selected = client">
                             <td>
@@ -60,7 +60,7 @@
                 </tbody>
             </table>
             <footer class="table-footer">
-                <span>Wyświetlono @FilteredClients.Count() z @DemoData.Clients.Count</span>
+                <span>Wyświetlono @GetFilteredClients().Count z @DemoData.Clients.Count</span>
                 <div class="pagination"><button>‹</button><button class="active">1</button><button>2</button><button>3</button><button>›</button></div>
             </footer>
         </div>
@@ -86,7 +86,7 @@
                 @if (Selected.ActiveRentals > 0)
                 {
                     <div class="rental-mini-card">
-                        <span class="icon-tile tone-blue"><Icon Name="bike" Size="18" /></span>
+                        <span class="icon-tile tone-blue"><i class="bi bi-bicycle"></i></span>
                         <div><strong>Trek Marlin 7</strong><small>Rower górski · RB-1042</small></div>
                         <p><span>Zwrot do</span><strong>22 czerwca 2024</strong></p>
                     </div>
@@ -123,37 +123,80 @@
 </Modal>
 
 @code {
-    private string search = string.Empty;
+    private string Search { get; set; } = string.Empty;
     private bool ShowCreate;
-    private ClientItem? Selected = DemoData.Clients.FirstOrDefault();
-    private ClientDraft Draft = new();
+    private ClientItem? Selected = DemoData.Clients.Count > 0 ? DemoData.Clients[0] : null;
+    private ClientDraft Draft = new ClientDraft();
 
-    private string Search
+    private List<ClientItem> GetFilteredClients()
     {
-        get => search;
-        set => search = value;
-    }
+        if (string.IsNullOrWhiteSpace(Search))
+        {
+            return DemoData.Clients;
+        }
 
-    private IEnumerable<ClientItem> FilteredClients => DemoData.Clients.Where(client =>
-        string.IsNullOrWhiteSpace(Search) ||
-        $"{client.FullName} {client.Email} {client.City}".Contains(Search, StringComparison.OrdinalIgnoreCase));
+        var result = new List<ClientItem>();
+
+        foreach (var client in DemoData.Clients)
+        {
+            var text = client.FullName + " " + client.Email + " " + client.City;
+
+            if (text.Contains(Search, StringComparison.OrdinalIgnoreCase))
+            {
+                result.Add(client);
+            }
+        }
+
+        return result;
+    }
 
     private void OpenCreate()
     {
-        Draft = new();
+        Draft = new ClientDraft();
         ShowCreate = true;
     }
 
-    private void CloseCreate() => ShowCreate = false;
+    private void CloseCreate()
+    {
+        ShowCreate = false;
+    }
 
     private void SaveDemoClient()
     {
-        var id = DemoData.Clients.Max(item => item.Id) + 1;
-        var initials = $"{Draft.FirstName.FirstOrDefault()}{Draft.LastName.FirstOrDefault()}".ToUpperInvariant();
-        var client = new ClientItem(id, initials, Draft.FirstName, Draft.LastName, "brak@adresu.pl", Draft.Phone, Draft.City, 0, DateOnly.FromDateTime(DateTime.Today));
+        var id = GetNextClientId();
+        var firstInitial = Draft.FirstName.Length > 0 ? Draft.FirstName[0].ToString() : "";
+        var lastInitial = Draft.LastName.Length > 0 ? Draft.LastName[0].ToString() : "";
+        var initials = (firstInitial + lastInitial).ToUpper();
+
+        var client = new ClientItem(
+            id,
+            initials,
+            Draft.FirstName,
+            Draft.LastName,
+            "brak@adresu.pl",
+            Draft.Phone,
+            Draft.City,
+            0,
+            DateOnly.FromDateTime(DateTime.Today));
+
         DemoData.Clients.Insert(0, client);
         Selected = client;
         ShowCreate = false;
+    }
+
+    private int GetNextClientId()
+    {
+        var highestId = 0;
+
+        foreach (var client in DemoData.Clients)
+        {
+            if (client.Id > highestId)
+            {
+                highestId = client.Id;
+            }
+        }
+
+        return highestId + 1;
     }
 
     private sealed class ClientDraft

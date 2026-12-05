@@ -5,7 +5,7 @@
 <div class="rentals-grid">
     <section class="panel rental-form">
         <header class="form-title">
-            <span class="icon-tile tone-blue"><Icon Name="plus" /></span>
+            <span class="icon-tile tone-blue"><i class="bi bi-plus-lg"></i></span>
             <div><h2>Nowe wypożyczenie</h2><p>Wybierz klienta i dostępny rower</p></div>
         </header>
         <div class="form-stack">
@@ -21,7 +21,7 @@
             <label>Dostępny rower
                 <select @bind="BikeId">
                     <option value="0">Wybierz rower</option>
-                    @foreach (var bike in DemoData.Bikes.Where(item => item.IsAvailable))
+                    @foreach (var bike in GetAvailableBikes())
                     {
                         <option value="@bike.Id">@bike.Brand @bike.Model</option>
                     }
@@ -36,7 +36,7 @@
             {
                 <p class="form-message">@Message</p>
             }
-            <button class="button button-primary button-block button-large" @onclick="CreateDemoRental">Utwórz wypożyczenie <Icon Name="arrow" Size="15" /></button>
+            <button class="button button-primary button-block button-large" @onclick="CreateDemoRental">Utwórz wypożyczenie <i class="bi bi-arrow-right"></i></button>
         </div>
     </section>
 
@@ -73,18 +73,108 @@
             return;
         }
 
-        var client = DemoData.Clients.First(item => item.Id == ClientId);
-        var bike = DemoData.Bikes.First(item => item.Id == BikeId);
-        var id = DemoData.Rentals.Max(item => item.Id) + 1;
-        DemoData.Rentals.Insert(0, new(id, $"WYP-{850 + id}", client.FullName, $"{bike.Brand} {bike.Model}", StartDate, StartDate.AddDays(Days)));
+        var client = FindClient(ClientId);
+        var bike = FindBike(BikeId);
+
+        if (client == null || bike == null)
+        {
+            Message = "Nie udało się odnaleźć wybranych danych.";
+            return;
+        }
+
+        var id = GetNextRentalId();
+        var number = "WYP-" + (850 + id);
+        var bikeName = bike.Brand + " " + bike.Model;
+
+        var rental = new RentalItem(
+            id,
+            number,
+            client.FullName,
+            bikeName,
+            StartDate,
+            StartDate.AddDays(Days));
+
+        DemoData.Rentals.Insert(0, rental);
         Message = "Wypożyczenie zostało dodane do danych demonstracyjnych.";
+    }
+
+    private List<BikeItem> GetAvailableBikes()
+    {
+        var availableBikes = new List<BikeItem>();
+
+        foreach (var bike in DemoData.Bikes)
+        {
+            if (bike.IsAvailable)
+            {
+                availableBikes.Add(bike);
+            }
+        }
+
+        return availableBikes;
     }
 
     private void ReturnDemoRental(RentalItem rental)
     {
         DemoData.Rentals.Remove(rental);
-        Message = $"Zwrócono rower: {rental.BikeName}.";
+        Message = "Zwrócono rower: " + rental.BikeName + ".";
     }
 
-    private static string Initials(string name) => string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[0]));
+    private ClientItem? FindClient(int id)
+    {
+        foreach (var client in DemoData.Clients)
+        {
+            if (client.Id == id)
+            {
+                return client;
+            }
+        }
+
+        return null;
+    }
+
+    private BikeItem? FindBike(int id)
+    {
+        foreach (var bike in DemoData.Bikes)
+        {
+            if (bike.Id == id)
+            {
+                return bike;
+            }
+        }
+
+        return null;
+    }
+
+    private int GetNextRentalId()
+    {
+        var highestId = 0;
+
+        foreach (var rental in DemoData.Rentals)
+        {
+            if (rental.Id > highestId)
+            {
+                highestId = rental.Id;
+            }
+        }
+
+        return highestId + 1;
+    }
+
+    private static string Initials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var initials = "";
+
+        if (parts.Length > 0)
+        {
+            initials += parts[0][0];
+        }
+
+        if (parts.Length > 1)
+        {
+            initials += parts[1][0];
+        }
+
+        return initials;
+    }
 }

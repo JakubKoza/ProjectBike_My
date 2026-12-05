@@ -11,7 +11,7 @@
                     }
                 </div>
                 <button type="button" class="icon-button" aria-label="Zamknij" @onclick="Close">
-                    <Icon Name="close" />
+                    <i class="bi bi-x-lg"></i>
                 </button>
             </header>
             <div class="modal__content">@ChildContent</div>
@@ -26,5 +26,8 @@
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public EventCallback OnClose { get; set; }
 
-    private Task Close() => OnClose.InvokeAsync();
+    private Task Close()
+    {
+        return OnClose.InvokeAsync();
+    }
 }

@@ -1,0 +1,23 @@
+/* Tylko strona Bikes.razor. */
+
+.bike-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bike-cell strong,
+.bike-cell small {
+    display: block;
+}
+
+.bike-cell small {
+    margin-top: 3px;
+    color: var(--color-text-tertiary);
+    font-size: 9px;
+}
+
+.code {
+    color: var(--color-text-secondary);
+    font-family: Consolas, monospace;
+}

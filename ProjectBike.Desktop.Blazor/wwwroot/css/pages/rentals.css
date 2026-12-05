@@ -1,0 +1,87 @@
+/* Tylko strona Rentals.razor. */
+
+.rentals-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 20px;
+}
+
+.rental-form {
+    padding: 20px;
+}
+
+.form-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.form-stack {
+    display: grid;
+    gap: 16px;
+}
+
+.form-stack > label {
+    display: grid;
+    gap: 6px;
+    color: #5d5d5d;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-subtle);
+    font-size: 9px;
+}
+
+.summary-row strong {
+    color: var(--color-text);
+}
+
+.form-message {
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    color: var(--color-positive);
+    background: var(--color-positive-bg);
+    font-size: 9px;
+}
+
+.rental-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid #ececec;
+    padding: 20px;
+}
+
+.rental-row:last-child {
+    border-bottom: 0;
+}
+
+.rental-row strong,
+.rental-row small {
+    display: block;
+}
+
+.rental-row strong {
+    font-size: 10px;
+}
+
+.rental-row small {
+    margin-top: 3px;
+    color: var(--color-text-tertiary);
+    font-size: 9px;
+}
+
+@media (max-width: 1100px) {
+    .rentals-grid {
+        grid-template-columns: 1fr;
+    }
+}

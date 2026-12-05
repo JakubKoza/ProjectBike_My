@@ -1,17 +1,15 @@
 :root {
     --font-sans: "Inter", "Segoe UI", sans-serif;
 
-    --color-bg: #f7f7f7;
-    --color-surface: #ffffff;
-    --color-surface-subtle: #f5f5f5;
-    --color-surface-selected: #ededed;
-    --color-border: #dedede;
-    --color-border-strong: #c7c7c7;
-    --color-text: #1e1e1e;
-    --color-text-secondary: #757575;
-    --color-text-tertiary: #9a9a9a;
-    --color-brand: #2c2c2c;
-    --color-brand-hover: #1e1e1e;
+    --color-bg: #eadfd7;
+    --color-surface-subtle: #f3e9e3;
+    --color-border: #e4d8d0;
+    --color-border-strong: #d2c2b8;
+    --color-text: #171311;
+    --color-text-secondary: #756b65;
+    --color-text-tertiary: #9b8f88;
+    --color-brand: #f15a24;
+    --color-brand-hover: #db4c19;
     --color-focus: #0d99ff;
     --color-positive: #14824c;
     --color-positive-bg: #e8f6ef;
@@ -28,23 +26,10 @@
     --violet-bg: #f2edfb;
     --violet-text: #7459a4;
 
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 20px;
-    --space-6: 24px;
-    --space-8: 32px;
-    --space-10: 40px;
-
     --radius-sm: 6px;
     --radius-md: 8px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
-    --radius-round: 999px;
-
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
-    --shadow-md: 0 8px 28px rgb(0 0 0 / 0.08);
+    --radius-lg: 14px;
+    --radius-xl: 18px;
     --sidebar-width: 232px;
     --topbar-height: 88px;
 }

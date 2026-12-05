@@ -7,10 +7,6 @@
         <p>@Subtitle</p>
     </div>
     <div class="profile">
-        <button type="button" class="icon-button notification" aria-label="Powiadomienia">
-            <Icon Name="bell" Size="19" />
-            <i></i>
-        </button>
         <span class="profile__avatar">JK</span>
         <span class="profile__copy">
             <strong>Jan Kowalski</strong>
@@ -20,31 +16,52 @@
 </header>
 
 @code {
+    private string Title = "Dzień dobry, Jan";
+    private string Subtitle = "Oto podsumowanie działalności wypożyczalni";
+
     protected override void OnInitialized()
     {
         Navigation.LocationChanged += HandleLocationChanged;
+        UpdateText();
     }
 
-    private string CurrentPath => Navigation.ToBaseRelativePath(Navigation.Uri).Trim('/').ToLowerInvariant();
-
-    private string Title => CurrentPath switch
+    private void UpdateText()
     {
-        "clients" => "Klienci",
-        "bikes" => "Baza rowerów",
-        "rentals" => "Wypożyczenia",
-        _ => "Dzień dobry, Jan"
-    };
+        var path = Navigation.ToBaseRelativePath(Navigation.Uri).Trim('/').ToLower();
 
-    private string Subtitle => CurrentPath switch
+        if (path == "clients")
+        {
+            Title = "Klienci";
+            Subtitle = "Zarządzaj bazą klientów wypożyczalni";
+            return;
+        }
+
+        if (path == "bikes")
+        {
+            Title = "Baza rowerów";
+            Subtitle = "Zarządzaj flotą i dostępnością rowerów";
+            return;
+        }
+
+        if (path == "rentals")
+        {
+            Title = "Wypożyczenia";
+            Subtitle = "Obsługuj bieżące i nowe rezerwacje";
+            return;
+        }
+
+        Title = "Dzień dobry, Jan";
+        Subtitle = "Oto podsumowanie działalności wypożyczalni";
+    }
+
+    private void HandleLocationChanged(object? sender, LocationChangedEventArgs args)
     {
-        "clients" => "Zarządzaj bazą klientów wypożyczalni",
-        "bikes" => "Zarządzaj flotą i dostępnością rowerów",
-        "rentals" => "Obsługuj bieżące i nowe rezerwacje",
-        _ => "Oto podsumowanie działalności wypożyczalni"
-    };
-
-    private void HandleLocationChanged(object? sender, LocationChangedEventArgs args) =>
+        UpdateText();
         InvokeAsync(StateHasChanged);
+    }
 
-    public void Dispose() => Navigation.LocationChanged -= HandleLocationChanged;
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= HandleLocationChanged;
+    }
 }
