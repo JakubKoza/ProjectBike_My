@@ -1,17 +1,36 @@
 @implements IDisposable
 @inject NavigationManager Navigation
+@inject WindowService WindowService
 
-<header class="topbar">
+<header class="topbar"
+        @onmousedown="OnTopBarMouseDown"
+        @ondblclick="ToggleMaximize">
     <div>
         <h1>@Title</h1>
         <p>@Subtitle</p>
     </div>
-    <div class="profile">
-        <span class="profile__avatar">JK</span>
-        <span class="profile__copy">
-            <strong>Jan Kowalski</strong>
-            <small>Administrator</small>
-        </span>
+
+    <div class="topbar__actions">
+        <div class="profile" @onmousedown:stopPropagation="true" @ondblclick:stopPropagation="true">
+            <span class="profile__avatar">JK</span>
+            <span class="profile__copy">
+                <strong>Jan Kowalski</strong>
+                <small>Administrator</small>
+            </span>
+        </div>
+
+        <div class="window-controls" @onmousedown:stopPropagation="true" @ondblclick:stopPropagation="true">
+            <button type="button" class="win-btn" @onclick="Minimize" title="Minimalizuj">
+                <i class="bi bi-dash-lg"></i>
+            </button>
+            <button type="button" class="win-btn" @onclick="ToggleMaximize"
+                    title="@(WindowService.IsMaximized ? "Przywróć" : "Maksymalizuj")">
+                <i class="bi @(WindowService.IsMaximized ? "bi-copy" : "bi-square")"></i>
+            </button>
+            <button type="button" class="win-btn win-btn--close" @onclick="Close" title="Zamknij">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
     </div>
 </header>
 
@@ -22,8 +41,23 @@
     protected override void OnInitialized()
     {
         Navigation.LocationChanged += HandleLocationChanged;
+        WindowService.StateChanged += HandleWindowStateChanged;
         UpdateText();
     }
+
+    private void OnTopBarMouseDown(MouseEventArgs e)
+    {
+        if (e.Button == 0)
+        {
+            WindowService.DragMove();
+        }
+    }
+
+    private void Minimize() => WindowService.Minimize();
+    private void ToggleMaximize() => WindowService.ToggleMaximize();
+    private void Close() => WindowService.Close();
+
+    private void HandleWindowStateChanged() => InvokeAsync(StateHasChanged);
 
     private void UpdateText()
     {
@@ -63,5 +97,6 @@
     public void Dispose()
     {
         Navigation.LocationChanged -= HandleLocationChanged;
+        WindowService.StateChanged -= HandleWindowStateChanged;
     }
 }

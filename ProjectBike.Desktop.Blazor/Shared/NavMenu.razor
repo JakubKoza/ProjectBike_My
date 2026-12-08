@@ -1,5 +1,9 @@
+@inject WindowService WindowService
+
 <aside class="sidebar">
-    <div class="brand">
+    <div class="brand"
+         @onmousedown="OnBrandMouseDown"
+         @ondblclick="() => WindowService.ToggleMaximize()">
         <span class="brand__mark"><i class="bi bi-bicycle"></i></span>
         <div>
             <strong>RentBike</strong>
@@ -27,3 +31,13 @@
         <button type="button" class="logout-button"><i class="bi bi-box-arrow-right"></i>Wyloguj się</button>
     </div>
 </aside>
+
+@code {
+    private void OnBrandMouseDown(MouseEventArgs e)
+    {
+        if (e.Button == 0)
+        {
+            WindowService.DragMove();
+        }
+    }
+}

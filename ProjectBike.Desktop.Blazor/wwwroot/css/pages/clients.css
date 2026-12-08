@@ -25,7 +25,8 @@
     height: 25px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background: white;
+    color: var(--color-text);
+    background: var(--color-surface-subtle);
 }
 
 .pagination button.active {
@@ -36,7 +37,7 @@
 .details-panel {
     border-left: 1px solid var(--color-border);
     padding: 20px;
-    background: #fcfcfc;
+    background: #21211f;
 }
 
 .avatar--large {
@@ -98,7 +99,7 @@
     border-radius: var(--radius-md);
     margin: 12px 0 20px;
     padding: 12px;
-    background: white;
+    background: var(--color-surface-subtle);
 }
 
 .rental-mini-card strong,

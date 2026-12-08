@@ -3,8 +3,8 @@
 /* KARTY STATYSTYK */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
     margin-bottom: 20px;
 }
 
@@ -12,11 +12,10 @@
     grid-template-columns: repeat(3, 1fr);
 }
 
-.metric-card,
-.panel {
-    border: 1px solid transparent;
+.metric-card, .panel {
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    background: rgb(255 255 255 / 0.34);
+    background: var(--color-surface);
 }
 
 .metric-card {
@@ -30,22 +29,21 @@
 
 .metric-card__label {
     color: var(--color-text-secondary);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .metric-card__value {
     display: block;
     margin-top: 8px;
-    font-size: 26px;
+    color: var(--color-sand);
+    font-size: 38px;
 }
 
-.panel {
-    overflow: hidden;
-}
+
 
 /* NAGŁÓWKI PANELI */
 .panel__header {
-    border-bottom: 1px solid #e9ddd6;
+    border-bottom: 1px solid var(--color-border);
     padding: 16px 20px;
 }
 
@@ -58,14 +56,14 @@
 
 .panel__header h2,
 .form-title h2 {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .panel__header p,
 .form-title p {
     margin-top: 3px;
     color: var(--color-text-secondary);
-    font-size: 10px;
+    font-size: 11px;
 }
 
 .toolbar {
@@ -82,7 +80,7 @@
 
 .button,
 .search-box input {
-    border-radius: 17px;
+    border-radius: 10px;
 }
 
 .search-box > i {
@@ -109,22 +107,22 @@ table {
 th {
     padding: 12px 16px;
     color: var(--color-text-secondary);
-    background: #f4eae4;
+    background: var(--color-surface-subtle);
     font-size: 9px;
     font-weight: 600;
     text-transform: uppercase;
 }
 
 td {
-    border-top: 1px solid #ececec;
+    border-top: 1px solid var(--color-border);
     padding: 12px 16px;
-    color: #5f5f5f;
+    color: var(--color-text-secondary);
     font-size: 11px;
 }
 
 tbody tr:hover,
 tbody tr.selected {
-    background: #fffaf7;
+    background: var(--color-surface-subtle);
 }
 
 td small,
@@ -143,7 +141,7 @@ td small,
 
 .person-cell strong {
     display: block;
-    color: #333;
+    color: var(--color-text);
 }
 
 .avatar {
@@ -153,8 +151,8 @@ td small,
     flex: 0 0 auto;
     place-items: center;
     border-radius: 50%;
-    color: #4c607c;
-    background: #e8edf5;
+    color: var(--blue-text);
+    background: var(--blue-bg);
     font-size: 10px;
     font-weight: 700;
 }
@@ -207,7 +205,7 @@ td small,
 .form-grid label {
     display: grid;
     gap: 6px;
-    color: #5d5d5d;
+    color: var(--color-text-secondary);
     font-size: 10px;
     font-weight: 600;
 }
@@ -235,8 +233,9 @@ td small,
 .modal {
     width: min(600px, 100%);
     overflow: hidden;
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-xl);
-    background: #fffaf7;
+    background: var(--color-surface);
 }
 
 .modal__header {
