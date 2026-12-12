@@ -1,143 +1,119 @@
 /* Tylko strona Clients.razor. */
 
 .split-view {
-    display: grid;
-    grid-template-columns: minmax(620px, 1fr) 300px;
+    display: flex;
+}
+.table-wrap {
+    flex: auto;
+}
+.empty-row {
+    padding: 32px 16px;
+    color: var(--color-text-secondary);
+    text-align: center;
 }
 
-.table-footer {
+/* PRAWY PANEL SZCZEGÓŁÓW */
+.details-panel {
+    width: 35%;
+    border-left: 1px solid var(--color-border);
+    border-bottom-right-radius: var(--radius-lg);
+    padding: 20px;
+    background: rgba(33, 33, 31, 0.45);
+}
+.details-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid var(--color-border);
-    padding: 12px 16px;
-    color: var(--color-text-secondary);
-    font-size: 9px;
+    gap: 20px;
 }
+    .details-header .avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+    .details-header h3 {
+        font-size: 25px;
+    }
+    .details-header p {
+        margin-top: 2px;
+        color: var(--color-text-secondary);
+        font-size: 13px;
+    }
+    .details-panel hr {
+        border: 0;
+        border-top: 1px solid var(--color-border);
+        margin: 20px;
+    }
+    .details-panel h4 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--color-text-secondary);
+        font-size: 11px;
+        text-transform: uppercase;
+    }
 
-.pagination {
-    display: flex;
-    gap: 4px;
-}
-
-.pagination button {
-    width: 25px;
-    height: 25px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    color: var(--color-text);
-    background: var(--color-surface-subtle);
-}
-
-.pagination button.active {
-    color: white;
-    background: var(--color-brand);
-}
-
-.details-panel {
-    border-left: 1px solid var(--color-border);
-    padding: 20px;
-    background: #21211f;
-}
-
-.avatar--large {
-    width: 48px;
-    height: 48px;
-    font-size: 13px;
-}
-
-.details-panel h3 {
-    margin-top: 12px;
-    font-size: 14px;
-}
-
-.details-panel > p {
-    margin-top: 3px;
-    color: var(--color-text-secondary);
-    font-size: 9px;
-}
-
-.details-panel hr {
-    border: 0;
-    border-top: 1px solid var(--color-border);
-    margin: 20px 0;
-}
-
-.details-panel h4 {
-    color: var(--color-text-secondary);
-    font-size: 9px;
-    text-transform: uppercase;
-}
-
-.details-panel dl {
+.contact-list {
     display: grid;
     gap: 12px;
-    margin: 12px 0 0;
+    margin-top: 20px;
 }
 
-.details-panel dt {
-    color: var(--color-text-tertiary);
-    font-size: 8px;
-}
+    .contact-list p {
+        color: var(--color-text-tertiary);
+        font-size: 13px;
+    }
 
-.details-panel dd {
-    margin: 2px 0 0;
-    font-size: 10px;
-    line-height: 1.6;
-}
+    .contact-list span {
+        display: block;
+        margin: 10px 0 0 15px;
+        color: var(--color-text);
+        font-size: 15px;
+    }
 
-.details-heading {
-    display: flex;
-    justify-content: space-between;
-}
-
-.rental-mini-card {
+/* LISTA WYPOŻYCZONYCH ROWERÓW */
+.rentals-list { 
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 12px;
+    gap: 10px;
+    max-height: 225px;
+    overflow-y: auto;
+    margin-top: 15px;
+    padding-right: 4px;
+}
+.rental-card {
+    display: flex;
+    gap: 10px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    margin: 12px 0 20px;
-    padding: 12px;
+    padding: 10px;
     background: var(--color-surface-subtle);
-}
 
-.rental-mini-card strong,
-.rental-mini-card small {
-    display: block;
-    font-size: 10px;
 }
+    .rental-card span {
+        color: var(--color-text-secondary);
+        font-size: 25px;
+    }
+    .rental-card strong {
+        font-size: 15px;
+        font-weight: 400;
+    }
+    .rental-card small {
+        font-family: Consolas, monospace;
+        display: flex;
+        color: var(--color-text-secondary);
+        font-size: 12px;
+    }
+    .empty-rentals {
+        margin-top: 16px;
+        color: var(--color-text-secondary);
+    }
 
-.rental-mini-card small {
-    color: var(--color-text-secondary);
-    font-size: 8px;
-}
-
-.rental-mini-card p {
-    display: flex;
-    grid-column: 1 / -1;
-    justify-content: space-between;
-    border-top: 1px solid var(--color-border);
-    padding-top: 8px;
-    font-size: 8px;
-}
-
-.rental-mini-card p strong {
-    color: var(--color-warning);
-}
-
-.muted-copy {
-    margin: 16px 0;
+.return-data {
     color: var(--color-text-secondary);
 }
 
-@media (max-width: 1100px) {
-    .split-view {
-        grid-template-columns: 1fr;
+    .return-data span {
+        margin-left: 5px;
+        font-size: 15px;
+        color: var(--color-warning);
     }
 
-    .details-panel {
-        border-top: 1px solid var(--color-border);
-        border-left: 0;
-    }
-}

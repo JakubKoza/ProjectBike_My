@@ -3,22 +3,20 @@
 <PageTitle>Klienci — RentBike</PageTitle>
 
 <section class="stats-grid">
-    <StatCard Label="Wszyscy klienci" Value="248" IconName="people" Tone="tone-blue" />
-    <StatCard Label="Aktywne wypożyczenia" Value="36" IconName="clipboard-check" Tone="tone-green" />
-    <StatCard Label="Nowi klienci" Value="18" IconName="person-plus" Tone="tone-orange" />
-    <StatCard Label="Powracający" Value="72%" IconName="arrow-repeat" Tone="tone-violet" />
+    <StatCard Label="Wszyscy klienci" Value="248" IconName="people" Tone="icon-color-blue" />
+    <StatCard Label="Aktywne wypożyczenia" Value="36" IconName="clipboard-check" Tone="icon-color-green" />
+    <StatCard Label="Nowi klienci" Value="18" IconName="person-plus" Tone="icon-color-orange" />
+    <StatCard Label="Powracający" Value="72%" IconName="arrow-repeat" Tone="icon-color-violet" />
 </section>
 
 <section class="panel">
-    <header class="panel__header panel__header--actions">
-        <div>
-            <h2>Baza klientów</h2>
-            <p>Łącznie 248 zarejestrowanych osób</p>
-        </div>
+    @{ var visibleClients = GetVisibleClients(); }
+    <header class="panel-header">
+        <h2>Baza klientów</h2>
         <div class="toolbar">
             <label class="search-box">
                 <i class="bi bi-search"></i>
-                <input @bind="Search" @bind:event="oninput" placeholder="Szukaj klienta..." />
+                <input @bind="Search" @bind:event="oninput" placeholder="Szukaj w całej bazie..." />
             </label>
             <button type="button" class="button button-primary" @onclick="OpenCreate">
                 <i class="bi bi-plus-lg"></i> Dodaj klienta
@@ -33,70 +31,89 @@
                     <tr>
                         <th>Klient</th>
                         <th>Kontakt</th>
-                        <th>Miasto</th>
                         <th class="align-center">Wypożyczenia</th>
                         <th>Dołączył</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var client in GetFilteredClients())
+                    @if (visibleClients.Count == 0)
                     {
-                        <tr class="@(Selected?.Id == client.Id ? "selected" : null)" @onclick="() => Selected = client">
-                            <td>
-                                <div class="person-cell">
-                                    <span class="avatar">@client.Initials</span>
-                                    <strong>@client.FullName</strong>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="cell-main">@client.Email</span>
-                                <small>@client.Phone</small>
-                            </td>
-                            <td>@client.City</td>
-                            <td class="align-center"><span class="count-badge">@client.ActiveRentals</span></td>
-                            <td>@client.Joined.ToString("dd.MM.yyyy")</td>
+                        <tr>
+                            <td colspan="4" class="empty-row">Brak klientów pasujących do wyszukiwania.</td>
                         </tr>
+                    }
+                    else
+                    {
+                        @foreach (var client in visibleClients)
+                        {
+                            <tr class="@(Selected?.Id == client.Id ? "selected" : null)" @onclick="() => Selected = client">
+                                <td>
+                                    <div class="person-cell">
+                                        <span class="avatar">@client.Initials</span>
+                                        <strong>@client.FullName</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    @client.Email
+                                    <small>@client.Phone</small>
+                                </td>
+                                <td class="align-center"><span class="count-badge">@client.ActiveRentals</span></td>
+                                <td>@client.Joined.ToString("dd.MM.yyyy")</td>
+                            </tr>
+                        }
                     }
                 </tbody>
             </table>
-            <footer class="table-footer">
-                <span>Wyświetlono @GetFilteredClients().Count z @DemoData.Clients.Count</span>
-                <div class="pagination"><button>‹</button><button class="active">1</button><button>2</button><button>3</button><button>›</button></div>
-            </footer>
         </div>
 
         @if (Selected is not null)
         {
-            <aside class="details-panel">
-                <span class="avatar avatar--large">@Selected.Initials</span>
-                <h3>@Selected.FullName</h3>
-                <p>Klient od @Selected.Joined.ToString("dd.MM.yyyy")</p>
-                <hr />
-                <h4>Dane kontaktowe</h4>
-                <dl>
-                    <div><dt>E-mail</dt><dd>@Selected.Email</dd></div>
-                    <div><dt>Telefon</dt><dd>@Selected.Phone</dd></div>
-                    <div><dt>Adres</dt><dd>ul. Długa 24/6<br />@Selected.City, Polska</dd></div>
-                </dl>
-                <hr />
-                <div class="details-heading">
-                    <h4>Aktywne wypożyczenia</h4>
-                    <span class="count-badge">@Selected.ActiveRentals</span>
+            var clientRentals = GetClientRentals(Selected);
+
+            <div class="details-panel">
+                <div class="details-header">
+                    <span class="avatar">@Selected.Initials</span>
+                    <div>
+                        <h3>@Selected.FullName</h3>
+                        <p>Klient od @Selected.Joined.ToString("dd.MM.yyyy")</p>
+                    </div>
                 </div>
-                @if (Selected.ActiveRentals > 0)
+
+                <hr />
+
+                <h4>Dane kontaktowe</h4>
+                <div class="contact-list">
+                    <p>E-mail <span>@Selected.Email</span></p>
+                    <p>Telefon <span>@Selected.Phone</span></p>
+                    <p>Adres <span>ul. Długa 24/6, @Selected.City, Polska</span></p>
+                </div>
+
+                <hr />
+
+                <h4>Aktywne wypożyczenia <span class="count-badge">@clientRentals.Count</span></h4>
+                @if (clientRentals.Count > 0)
                 {
-                    <div class="rental-mini-card">
-                        <span class="icon-tile tone-blue"><i class="bi bi-bicycle"></i></span>
-                        <div><strong>Trek Marlin 7</strong><small>Rower górski · RB-1042</small></div>
-                        <p><span>Zwrot do</span><strong>22 czerwca 2024</strong></p>
+                    <div class="rentals-list">
+                        @foreach (var rental in clientRentals)
+                        {
+                            <div class="rental-card">
+                                <span class="icon-tile"><i class="bi bi-bicycle"></i></span>
+                                <div>
+                                    <strong>@rental.BikeName</strong>
+                                    <small>@rental.Number · @rental.Days dni</small>
+                                    <div class="return-data">
+                                        Zwrot do<span>@rental.EndDate.ToString("dd.MM.yyyy")</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
                     </div>
                 }
                 else
                 {
-                    <p class="muted-copy">Brak aktywnych wypożyczeń.</p>
+                    <p class="empty-rentals">Brak aktywnych wypożyczeń.</p>
                 }
-                <button class="button button-secondary button-block">Zobacz pełną historię</button>
-            </aside>
+            </div>
         }
     </div>
 </section>
@@ -123,27 +140,49 @@
 </Modal>
 
 @code {
+    private const int RecentLimit = 10;
+    private const int SearchLimit = 20;
+
     private string Search { get; set; } = string.Empty;
     private bool ShowCreate;
     private ClientItem? Selected = DemoData.Clients.Count > 0 ? DemoData.Clients[0] : null;
     private ClientDraft Draft = new ClientDraft();
 
-    private List<ClientItem> GetFilteredClients()
+    private List<ClientItem> GetVisibleClients()
     {
         if (string.IsNullOrWhiteSpace(Search))
         {
-            return DemoData.Clients;
+            return DemoData.Clients.Take(RecentLimit).ToList();
         }
 
         var result = new List<ClientItem>();
 
         foreach (var client in DemoData.Clients)
         {
-            var text = client.FullName + " " + client.Email + " " + client.City;
+            var text = $"{client.FullName} {client.Email} {client.Phone} {client.City}";
 
             if (text.Contains(Search, StringComparison.OrdinalIgnoreCase))
             {
                 result.Add(client);
+                if (result.Count == SearchLimit)
+                {
+                    break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private List<RentalItem> GetClientRentals(ClientItem client)
+    {
+        var result = new List<RentalItem>();
+
+        foreach (var rental in DemoData.Rentals)
+        {
+            if (rental.ClientName == client.FullName)
+            {
+                result.Add(rental);
             }
         }
 

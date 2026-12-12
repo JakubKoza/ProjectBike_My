@@ -2,33 +2,31 @@
     --font-sans: "Inter", "Segoe UI", sans-serif;
 
     --color-bg: #1e1e1c;
-    --color-surface: #262624;
-    --color-surface-subtle: #2e2e2b;
+    --color-surface: rgba(38, 38, 36, 0.58);
+    --color-surface-subtle: rgba(46, 46, 43, 0.55);
     --color-sand: #d8cbb3;
-    --color-border: #343430;
-    --color-border-strong: #474640;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-strong: rgba(255, 255, 255, 0.14);
     --color-text: #eae6df;
     --color-text-secondary: #9e998e;
     --color-text-tertiary: #78736a;
     --color-brand: #2f6bff;
     --color-brand-hover: #447bff;
-    --color-focus: #2f6bff;
     --color-positive: #34d399;
-    --color-positive-bg: rgb(52 211 153 / 0.14);
+    --color-positive-bg: rgba(52, 211, 153, 0.14);
     --color-warning: #f59e0b;
-    --color-warning-bg: rgb(245 158 11 / 0.15);
+    --color-warning-bg: rgba(245, 158, 11, 0.15);
     --color-danger: #ef4444;
 
-    --blue-bg: rgb(47 107 255 / 0.18);
+    --blue-bg: rgba(47, 107, 255, 0.18);
     --blue-text: #6b96ff;
-    --green-bg: rgb(52 211 153 / 0.14);
+    --green-bg: rgba(52, 211, 153, 0.14);
     --green-text: #34d399;
-    --orange-bg: rgb(216 203 179 / 0.14);
+    --orange-bg: rgba(216, 203, 179, 0.14);
     --orange-text: #d8cbb3;
-    --violet-bg: rgb(167 139 250 / 0.15);
+    --violet-bg: rgba(167, 139, 250, 0.15);
     --violet-text: #a78bfa;
 
-    --radius-sm: 4px;
     --radius-md: 6px;
     --radius-lg: 10px;
     --radius-xl: 12px;

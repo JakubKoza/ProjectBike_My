@@ -4,7 +4,7 @@
     <div class="brand"
          @onmousedown="OnBrandMouseDown"
          @ondblclick="() => WindowService.ToggleMaximize()">
-        <span class="brand__mark"><i class="bi bi-bicycle"></i></span>
+        <span><i class="bi bi-bicycle"></i></span>
         <div>
             <strong>RentBike</strong>
             <small>Rental workspace</small>
@@ -13,23 +13,23 @@
 
     <a href="/rentals" class="sidebar-action">
         <span><i class="bi bi-plus-lg"></i></span>
-        <strong>Nowe wypożyczenie</strong>
+        Nowe wypożyczenie
     </a>
 
-    <nav class="side-nav" aria-label="Nawigacja główna">
-        <p class="nav-caption">Workspace</p>
+    <nav class="side-nav">
+        <p>Workspace</p>
         <NavLink href="/" Match="NavLinkMatch.All"><i class="bi bi-grid"></i>Pulpit</NavLink>
         <NavLink href="/clients"><i class="bi bi-people"></i>Klienci</NavLink>
         <NavLink href="/bikes"><i class="bi bi-bicycle"></i>Baza rowerów</NavLink>
         <NavLink href="/rentals"><i class="bi bi-clipboard-check"></i>Wypożyczenia</NavLink>
 
-        <p class="nav-caption nav-caption--spaced">Zarządzanie</p>
+        <p>Zarządzanie</p>
         <a href="#" @onclick:preventDefault><i class="bi bi-person-badge"></i>Pracownicy</a>
     </nav>
 
-    <div class="sidebar__bottom">
-        <button type="button" class="logout-button"><i class="bi bi-box-arrow-right"></i>Wyloguj się</button>
-    </div>
+    <button type="button" class="logout-button">
+        <i class="bi bi-box-arrow-right"></i>Wyloguj się
+    </button>
 </aside>
 
 @code {

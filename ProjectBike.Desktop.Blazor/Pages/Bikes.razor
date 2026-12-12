@@ -3,36 +3,55 @@
 <PageTitle>Baza rowerów — RentBike</PageTitle>
 
 <section class="stats-grid stats-grid--three">
-    <StatCard Label="Wszystkie rowery" Value="84" IconName="bicycle" Tone="tone-blue" />
-    <StatCard Label="Dostępne teraz" Value="48" IconName="check-circle" Tone="tone-green" />
-    <StatCard Label="W serwisie" Value="7" IconName="tools" Tone="tone-orange" />
+    <StatCard Label="Wszystkie rowery" Value="84" IconName="bicycle" Tone="icon-color-blue" />
+    <StatCard Label="Dostępne teraz" Value="48" IconName="check-circle" Tone="icon-color-green" />
+    <StatCard Label="W serwisie" Value="7" IconName="tools" Tone="icon-color-orange" />
 </section>
 
 <section class="panel">
-    <header class="panel__header panel__header--actions">
-        <div><h2>Flota rowerów</h2><p>Monitoruj status i lokalizację sprzętu</p></div>
+    <header class="panel-header">
+        <div>
+            <h2>Flota rowerów</h2>
+            <p>Monitoruj status i lokalizację sprzętu</p>
+        </div>
         <div class="toolbar">
-            <label class="search-box"><i class="bi bi-search"></i><input @bind="Search" @bind:event="oninput" placeholder="Szukaj roweru..." /></label>
+            <label class="search-box">
+                <i class="bi bi-search"></i>
+                <input @bind="Search" @bind:event="oninput" placeholder="Szukaj roweru..." />
+            </label>
             <button class="button button-primary"><i class="bi bi-plus-lg"></i>Dodaj rower</button>
         </div>
     </header>
-    <div class="table-wrap">
-        <table>
-            <thead><tr><th>Numer</th><th>Rower</th><th>Typ</th><th>Magazyn</th><th>Status</th></tr></thead>
-            <tbody>
-                @foreach (var bike in GetFilteredBikes())
-                {
-                    <tr>
-                        <td class="code">@bike.Number</td>
-                        <td><div class="bike-cell"><span class="icon-tile tone-neutral"><i class="bi bi-bicycle"></i></span><div><strong>@bike.Brand</strong><small>@bike.Model</small></div></div></td>
-                        <td>@bike.Type</td>
-                        <td>@bike.Warehouse</td>
-                        <td><StatusBadge Positive="@bike.IsAvailable" Text="@(bike.IsAvailable ? "Dostępny" : "Wypożyczony")" /></td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Numer</th>
+                <th>Rower</th>
+                <th>Typ</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var bike in GetFilteredBikes())
+            {
+                <tr>
+                    <td class="code">@bike.Number</td>
+                    <td>
+                        <div class="person-cell">
+                            <span class="icon-tile"><i class="bi bi-bicycle"></i></span>
+                            <div>
+                                <strong>@bike.Brand</strong>
+                                <small>@bike.Model</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>@bike.Type</td>
+                    <td><StatusBadge Positive="@bike.IsAvailable" Text="@(bike.IsAvailable ? "Dostępny" : "Wypożyczony")" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
 </section>
 
 @code {
@@ -49,7 +68,7 @@
 
         foreach (var bike in DemoData.Bikes)
         {
-            var text = bike.Brand + " " + bike.Model + " " + bike.Type + " " + bike.Number;
+            var text = $"{bike.Brand} {bike.Model} {bike.Type} {bike.Number}";
 
             if (text.Contains(Search, StringComparison.OrdinalIgnoreCase))
             {

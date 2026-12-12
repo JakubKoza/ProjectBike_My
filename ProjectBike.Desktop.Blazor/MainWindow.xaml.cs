@@ -44,7 +44,7 @@ public partial class MainWindow : Window
     private void OnWindowStateChanged(object? sender, EventArgs e)
     {
         RootBorder.Padding = WindowState == WindowState.Maximized
-            ? new Thickness(7)
+            ? new Thickness(8)
             : new Thickness(0);
     }
 }

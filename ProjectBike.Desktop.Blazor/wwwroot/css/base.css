@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 
-html,body, #app {
+html, body, #app {
     min-height: 100%;
     margin: 0;
 }
@@ -13,11 +13,10 @@ body {
     color: var(--color-text);
     background: var(--color-bg);
     font-family: var(--font-sans);
-    font-size: 13px;
     -webkit-font-smoothing: antialiased;
 }
 
-h1,h2,h3,h4,p {
+h1, h2, h3, h4, p {
     margin: 0;
 }
 
@@ -26,7 +25,7 @@ a {
     text-decoration: none;
 }
 
-button,input,select {
+button, input, select {
     font: inherit;
 }
 
@@ -34,7 +33,7 @@ button {
     cursor: pointer;
 }
 
-input,select {
+input, select {
     width: 100%;
     height: 36px;
     border: 1px solid var(--color-border);
@@ -45,9 +44,10 @@ input,select {
     background: var(--color-surface-subtle);
 }
 
-input:focus,select:focus {
-    border-color: var(--color-focus);
-    box-shadow: 0 0 0 3px rgb(47 107 255 / 0.18);
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .button {
@@ -57,10 +57,10 @@ input:focus,select:focus {
     justify-content: center;
     gap: 7px;
     border: 1px solid transparent;
-    border-radius: var(--radius-md);
+    border-radius: 8px;
     padding: 0 14px;
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 100;
 }
 
 .button-primary {
@@ -80,14 +80,6 @@ input:focus,select:focus {
 
 .button-secondary:hover {
     background: var(--color-surface-subtle);
-}
-
-.button-block {
-    width: 100%;
-}
-
-.button-large {
-    min-height: 42px;
 }
 
 .icon-button {
@@ -115,14 +107,14 @@ input:focus,select:focus {
     font-size: 18px;
 }
 
-.tone-blue { color: var(--blue-text); background: var(--blue-bg); }
-.tone-green { color: var(--green-text); background: var(--green-bg); }
-.tone-orange { color: var(--orange-text); background: var(--orange-bg); }
-.tone-violet { color: var(--violet-text); background: var(--violet-bg); }
-.tone-neutral { color: var(--color-text-secondary); background: rgb(255 255 255 / 0.08); }
+/* Kolory ikon */
+.icon-color-blue { color: var(--blue-text); background: var(--blue-bg); }
+.icon-color-green { color: var(--green-text); background: var(--green-bg); }
+.icon-color-orange { color: var(--orange-text); background: var(--orange-bg); }
+.icon-color-violet { color: var(--violet-text); background: var(--violet-bg); }
+.icon-color-neutral { color: var(--color-text-secondary); background: rgb(255 255 255 / 0.08); }
 
-.empty-state,
-.boot-loader {
+.empty-state, .boot-loader {
     display: grid;
     min-height: 70vh;
     place-items: center;
@@ -132,7 +124,7 @@ input:focus,select:focus {
     text-align: center;
 }
 
-.empty-state__icon {
+.empty-state i {
     font-size: 28px;
 }
 
@@ -170,4 +162,22 @@ input:focus,select:focus {
 
 @keyframes spin {
     to { transform: rotate(360deg); }
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-tertiary);
 }

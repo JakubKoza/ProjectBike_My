@@ -10,24 +10,21 @@
         <p>@Subtitle</p>
     </div>
 
-    <div class="topbar__actions">
-        <div class="profile" @onmousedown:stopPropagation="true" @ondblclick:stopPropagation="true">
-            <span class="profile__avatar">JK</span>
-            <span class="profile__copy">
-                <strong>Jan Kowalski</strong>
-                <small>Administrator</small>
-            </span>
+    <div class="topbar-actions">
+        <div class="profile">
+            <strong>Jan Kowalski</strong>
+            <small>Administrator</small>
         </div>
 
         <div class="window-controls" @onmousedown:stopPropagation="true" @ondblclick:stopPropagation="true">
-            <button type="button" class="win-btn" @onclick="Minimize" title="Minimalizuj">
+            <button type="button" @onclick="Minimize" title="Minimalizuj">
                 <i class="bi bi-dash-lg"></i>
             </button>
-            <button type="button" class="win-btn" @onclick="ToggleMaximize"
+            <button type="button" @onclick="ToggleMaximize"
                     title="@(WindowService.IsMaximized ? "Przywróć" : "Maksymalizuj")">
                 <i class="bi @(WindowService.IsMaximized ? "bi-copy" : "bi-square")"></i>
             </button>
-            <button type="button" class="win-btn win-btn--close" @onclick="Close" title="Zamknij">
+            <button type="button" class="close" @onclick="Close" title="Zamknij">
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>

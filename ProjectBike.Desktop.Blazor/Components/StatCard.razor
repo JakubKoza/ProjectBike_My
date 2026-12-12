@@ -1,16 +1,14 @@
-<article class="metric-card">
-    <div class="metric-card__top">
-        <div>
-            <p class="metric-card__label">@Label</p>
-            <strong class="metric-card__value">@Value</strong>
-        </div>
-        <span class="icon-tile @Tone"><i class="bi bi-@IconName"></i></span>
+<div class="stat-card">
+    <div>
+        <p>@Label</p>
+        <strong>@Value</strong>
     </div>
-</article>
+    <span class="icon-tile @Tone"><i class="bi bi-@IconName"></i></span>
+</div>
 
 @code {
     [Parameter] public string Label { get; set; } = string.Empty;
     [Parameter] public string Value { get; set; } = string.Empty;
     [Parameter] public string IconName { get; set; } = "grid";
-    [Parameter] public string Tone { get; set; } = "tone-blue";
+    [Parameter] public string Tone { get; set; } = "icon-color-blue";
 }

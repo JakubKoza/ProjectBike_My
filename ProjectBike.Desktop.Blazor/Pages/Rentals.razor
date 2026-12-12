@@ -5,159 +5,300 @@
 <div class="rentals-grid">
     <section class="panel rental-form">
         <header class="form-title">
-            <span class="icon-tile tone-blue"><i class="bi bi-plus-lg"></i></span>
-            <div><h2>Nowe wypożyczenie</h2><p>Wybierz klienta i dostępny rower</p></div>
+            <span class="icon-tile icon-color-blue"><i class="bi bi-plus-lg"></i></span>
+            <div>
+                <h2>Nowe wypożyczenie</h2>
+                <p>Wybierz klienta i dostępny rower</p>
+            </div>
         </header>
+
         <div class="form-stack">
-            <label>Klient
-                <select @bind="ClientId">
-                    <option value="0">Wybierz klienta</option>
-                    @foreach (var client in DemoData.Clients)
+            @* 1. KLIENT *@
+            <div class="field-group">
+                <span class="field-label">Klient</span>
+
+                @if (SelectedClient is not null)
+                {
+                    <div class="pick-card selected">
+                        <span class="avatar">@SelectedClient.Initials</span>
+                        <div>
+                            <strong>@SelectedClient.FullName</strong>
+                            <small>@SelectedClient.Phone</small>
+                        </div>
+                        <button type="button" class="icon-button" @onclick="ClearClient" title="Zmień klienta">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                }
+                else
+                {
+                    <label class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input @bind="ClientSearch" @bind:event="oninput" placeholder="Szukaj klienta po imieniu lub telefonie..." />
+                    </label>
+
+                    var clients = GetSuggestedClients();
+                    <small class="field-hint">
+                        @(string.IsNullOrWhiteSpace(ClientSearch) ? "Ostatnio dodany:" : $"Wyniki ({clients.Count}):")
+                    </small>
+
+                    <div class="pick-list">
+                        @if (clients.Count == 0)
+                        {
+                            <p class="pick-empty">Nie znaleziono klienta.</p>
+                        }
+                        @foreach (var client in clients)
+                        {
+                            <button type="button" class="pick-card" @onclick="() => SelectClient(client)">
+                                <span class="avatar">@client.Initials</span>
+                                <span>
+                                    <strong>@client.FullName</strong>
+                                    <small>@client.Phone</small>
+                                </span>
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+
+            @* 2. ROWER *@
+            <div class="field-group">
+                <span class="field-label">Typ roweru</span>
+
+                <div class="pick-list">
+                    @foreach (var group in GetBikeTypeGroups())
                     {
-                        <option value="@client.Id">@client.FullName</option>
+                        var isSelected = SelectedBikeType == group.Type;
+                        <button type="button"
+                                class="pick-card type-card @(isSelected ? "selected" : null)"
+                                disabled="@(group.AvailableCount == 0)"
+                                @onclick="() => SelectBikeType(group.Type)">
+                            <span>@group.Type</span>
+                            <span class="count-badge @(group.AvailableCount == 0 ? "badge-empty" : null)">
+                                @group.AvailableCount szt.
+                            </span>
+                        </button>
                     }
-                </select>
-            </label>
-            <label>Dostępny rower
-                <select @bind="BikeId">
-                    <option value="0">Wybierz rower</option>
-                    @foreach (var bike in GetAvailableBikes())
-                    {
-                        <option value="@bike.Id">@bike.Brand @bike.Model</option>
-                    }
-                </select>
-            </label>
+                </div>
+
+                @if (!string.IsNullOrEmpty(SelectedBikeType))
+                {
+                    <select @bind="BikeId">
+                        @foreach (var bike in GetAvailableBikesByType(SelectedBikeType))
+                        {
+                            <option value="@bike.Id">@bike.Brand @bike.Model (@bike.Number)</option>
+                        }
+                    </select>
+                }
+            </div>
+
+            @* 3. CZAS WYPOŻYCZENIA *@
             <div class="form-grid">
                 <label>Liczba dni<input type="number" min="1" @bind="Days" /></label>
                 <label>Data startu<input type="date" @bind="StartDate" /></label>
             </div>
-            <div class="summary-row"><span>Planowana data zwrotu</span><strong>@StartDate.AddDays(Days).ToString("dd.MM.yyyy")</strong></div>
+
+            <div class="summary-row">
+                <span>Planowana data zwrotu</span>
+                <strong>@StartDate.AddDays(Days).ToString("dd.MM.yyyy")</strong>
+            </div>
+
             @if (!string.IsNullOrEmpty(Message))
             {
                 <p class="form-message">@Message</p>
             }
-            <button class="button button-primary button-block button-large" @onclick="CreateDemoRental">Utwórz wypożyczenie <i class="bi bi-arrow-right"></i></button>
+
+            <button class="button button-primary" @onclick="CreateDemoRental">
+                Utwórz wypożyczenie <i class="bi bi-arrow-right"></i>
+            </button>
         </div>
     </section>
 
     <section class="panel">
-        <header class="panel__header panel__header--actions">
-            <div><h2>Aktywne wypożyczenia</h2><p>@DemoData.Rentals.Count rowery są obecnie poza magazynem</p></div>
-            <span class="pill">@DemoData.Rentals.Count aktywne</span>
+        @{ var visibleRentals = GetVisibleRentals(); }
+        <header class="panel-header">
+            <div>
+                <h2>Aktywne wypożyczenia</h2>
+                <p>Ostatnio dodane</p>
+            </div>
+            <div class="toolbar">
+                <label class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input @bind="RentalSearch" @bind:event="oninput" placeholder="Szukaj po imieniu..." />
+                </label>
+                <span class="pill">@DemoData.Rentals.Count</span>
+            </div>
         </header>
-        <div class="rental-list">
-            @foreach (var rental in DemoData.Rentals)
-            {
-                <article class="rental-row">
-                    <div class="person-cell"><span class="avatar">@Initials(rental.ClientName)</span><div><strong>@rental.ClientName</strong><small>@rental.Number</small></div></div>
-                    <div><strong>@rental.BikeName</strong><small>@rental.StartDate.ToString("dd.MM.yyyy") — @rental.EndDate.ToString("dd.MM.yyyy") · @rental.Days dni</small></div>
-                    <button class="button button-secondary" @onclick="() => ReturnDemoRental(rental)">Zwróć rower</button>
-                </article>
-            }
-        </div>
+
+        @if (visibleRentals.Count == 0)
+        {
+            <p class="pick-empty">Brak pasujących wypożyczeń.</p>
+        }
+        @foreach (var rental in visibleRentals)
+        {
+            <div class="rental-row">
+                <div class="person-cell">
+                    <span class="avatar">@Initials(rental.ClientName)</span>
+                    <div>
+                        <strong>@rental.ClientName</strong>
+                        <small>@rental.Number</small>
+                    </div>
+                </div>
+                <div>
+                    <strong>@rental.BikeName</strong>
+                    <small>@rental.StartDate.ToString("dd.MM.yyyy") — @rental.EndDate.ToString("dd.MM.yyyy") · @rental.Days dni</small>
+                </div>
+                <button class="button button-secondary" @onclick="() => ReturnDemoRental(rental)">Zwróć rower</button>
+            </div>
+        }
     </section>
 </div>
 
 @code {
-    private int ClientId;
+    private const int RecentClientsLimit = 1;
+    private const int SearchClientsLimit = 3;
+    private const int ActiveRentalsLimit = 8;
+
+    private string ClientSearch { get; set; } = string.Empty;
+    private string RentalSearch { get; set; } = string.Empty;
+    private ClientItem? SelectedClient;
+
+    private string? SelectedBikeType;
     private int BikeId;
+
     private int Days = 1;
     private DateOnly StartDate = DateOnly.FromDateTime(DateTime.Today);
     private string? Message;
 
+    private List<ClientItem> GetSuggestedClients()
+    {
+        if (string.IsNullOrWhiteSpace(ClientSearch))
+        {
+            return DemoData.Clients.Take(RecentClientsLimit).ToList();
+        }
+
+        var result = new List<ClientItem>();
+
+        foreach (var client in DemoData.Clients)
+        {
+            var text = $"{client.FullName} {client.Phone} {client.Email}";
+
+            if (text.Contains(ClientSearch, StringComparison.OrdinalIgnoreCase))
+            {
+                result.Add(client);
+                if (result.Count == SearchClientsLimit)
+                {
+                    break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private List<RentalItem> GetVisibleRentals()
+    {
+        if (string.IsNullOrWhiteSpace(RentalSearch))
+        {
+            return DemoData.Rentals.Take(ActiveRentalsLimit).ToList();
+        }
+
+        return DemoData.Rentals
+            .Where(r => $"{r.ClientName} {r.BikeName} {r.Number}".Contains(RentalSearch, StringComparison.OrdinalIgnoreCase))
+            .Take(20)
+            .ToList();
+    }
+
+    private void SelectClient(ClientItem client)
+    {
+        SelectedClient = client;
+        ClientSearch = string.Empty;
+    }
+
+    private void ClearClient()
+    {
+        SelectedClient = null;
+    }
+
+    private List<BikeTypeGroup> GetBikeTypeGroups()
+    {
+        return DemoData.Bikes
+            .GroupBy(b => b.Type)
+            .Select(g => new BikeTypeGroup(g.Key, g.Count(b => b.IsAvailable)))
+            .OrderByDescending(g => g.AvailableCount)
+            .ThenBy(g => g.Type)
+            .ToList();
+    }
+
+    private List<BikeItem> GetAvailableBikesByType(string type)
+    {
+        return DemoData.Bikes
+            .Where(b => b.Type == type && b.IsAvailable)
+            .ToList();
+    }
+
+    private void SelectBikeType(string type)
+    {
+        SelectedBikeType = type;
+        var first = GetAvailableBikesByType(type).FirstOrDefault();
+        BikeId = first?.Id ?? 0;
+    }
+
     private void CreateDemoRental()
     {
-        if (ClientId == 0 || BikeId == 0)
+        if (SelectedClient is null || BikeId == 0)
         {
             Message = "Wybierz klienta oraz rower.";
             return;
         }
 
-        var client = FindClient(ClientId);
-        var bike = FindBike(BikeId);
+        var bike = DemoData.Bikes.FirstOrDefault(b => b.Id == BikeId && b.IsAvailable);
 
-        if (client == null || bike == null)
+        if (bike is null)
         {
-            Message = "Nie udało się odnaleźć wybranych danych.";
+            Message = "Wybrany rower nie jest już dostępny.";
             return;
         }
 
-        var id = GetNextRentalId();
+        var id = DemoData.Rentals.Count > 0 ? DemoData.Rentals.Max(r => r.Id) + 1 : 1;
         var number = "WYP-" + (850 + id);
-        var bikeName = bike.Brand + " " + bike.Model;
+        var bikeName = $"{bike.Brand} {bike.Model}";
 
         var rental = new RentalItem(
             id,
             number,
-            client.FullName,
+            SelectedClient.FullName,
             bikeName,
             StartDate,
             StartDate.AddDays(Days));
 
         DemoData.Rentals.Insert(0, rental);
-        Message = "Wypożyczenie zostało dodane do danych demonstracyjnych.";
-    }
+        bike.IsAvailable = false;
+        SelectedClient.ActiveRentals++;
 
-    private List<BikeItem> GetAvailableBikes()
-    {
-        var availableBikes = new List<BikeItem>();
-
-        foreach (var bike in DemoData.Bikes)
-        {
-            if (bike.IsAvailable)
-            {
-                availableBikes.Add(bike);
-            }
-        }
-
-        return availableBikes;
+        Message = $"Wypożyczono {bikeName} dla {SelectedClient.FullName}.";
+        SelectedClient = null;
+        SelectedBikeType = null;
+        BikeId = 0;
     }
 
     private void ReturnDemoRental(RentalItem rental)
     {
         DemoData.Rentals.Remove(rental);
-        Message = "Zwrócono rower: " + rental.BikeName + ".";
-    }
 
-    private ClientItem? FindClient(int id)
-    {
-        foreach (var client in DemoData.Clients)
+        var bike = DemoData.Bikes.FirstOrDefault(b => $"{b.Brand} {b.Model}" == rental.BikeName && !b.IsAvailable);
+        if (bike is not null)
         {
-            if (client.Id == id)
-            {
-                return client;
-            }
+            bike.IsAvailable = true;
         }
 
-        return null;
-    }
-
-    private BikeItem? FindBike(int id)
-    {
-        foreach (var bike in DemoData.Bikes)
+        var client = DemoData.Clients.FirstOrDefault(c => c.FullName == rental.ClientName);
+        if (client is not null && client.ActiveRentals > 0)
         {
-            if (bike.Id == id)
-            {
-                return bike;
-            }
+            client.ActiveRentals--;
         }
 
-        return null;
-    }
-
-    private int GetNextRentalId()
-    {
-        var highestId = 0;
-
-        foreach (var rental in DemoData.Rentals)
-        {
-            if (rental.Id > highestId)
-            {
-                highestId = rental.Id;
-            }
-        }
-
-        return highestId + 1;
+        Message = $"Zwrócono rower: {rental.BikeName}.";
     }
 
     private static string Initials(string name)
@@ -165,16 +306,11 @@
         var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var initials = "";
 
-        if (parts.Length > 0)
-        {
-            initials += parts[0][0];
-        }
-
-        if (parts.Length > 1)
-        {
-            initials += parts[1][0];
-        }
+        if (parts.Length > 0) initials += parts[0][0];
+        if (parts.Length > 1) initials += parts[1][0];
 
         return initials;
     }
+
+    private record BikeTypeGroup(string Type, int AvailableCount);
 }
